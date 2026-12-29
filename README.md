@@ -1,0 +1,65 @@
+# UI from Idea　从一句话到新界面
+
+一个让 Codex 主动做产品调研、探索布局、制作与验证原创 UI 的开源 Skill。适合还说不清具体页面、只有一个使用场景的时候。
+
+**Give it a rough idea.** The agent studies real product flows, compares different interaction paths, and builds a working interface for the chosen direction. The installable skill contains no product themes.
+
+[下载安装包](https://github.com/YShenc233/ui-from-idea/releases/latest/download/ui-from-idea.zip) · [下载离线案例](https://github.com/YShenc233/ui-from-idea/releases/latest/download/night-ferry-example.zip) · [查看设计方法](skills/ui-from-idea/SKILL.md) · [MIT](LICENSE)
+
+![从一句播客想法出发，左侧对比三个不同操作起点，右侧是实现后的夜渡播放器](docs/preview.png)
+
+## 只说这一句就够了
+
+```text
+$ui-from-idea 我想做个睡前听播客的小东西，早上常常找不到昨晚听到哪儿了。
+```
+
+这个例子里，定时停止的时间很容易记录。但人可能早就睡着了。于是设计中多了一个小动作 **开始播放时留下一道刻度**。早晨同时显示起点和停止处，可以直接退回去听，也可以在两者之间拖动。没有推测用户的入睡时间。
+
+起点来自三个不同的问题。今晚想听什么？想听多久？上次听到哪？三种回答改变了最大区域给谁、第一步按哪里和第二天如何回来。所有方案使用同一个节目和设备尺寸。
+
+实际查阅了 [Pocket Casts 的定时入口](https://support.pocketcasts.com/knowledge-base/sleep-timer/)、[Apple 播客的操作指南](https://support.apple.com/guide/iphone/play-podcasts-on-iphone-iph3a22707a5/ios)、[Libby 的位置回看](https://help.libbyapp.com/en-us/6285.htm)与[定时设置](https://help.libbyapp.com/en-us/6049.htm)。[研究记录](docs/example/brief.json)区分实际看到的界面和文档描述。三张结构图、海景和交互都在本项目中独立制作。
+
+解压离线案例，打开 `board.html`，可隐藏文字比较视觉重心、查看每条依据及其取舍。点「体验原型」，选择 15 分钟，播放后点「模拟次日」，再试「回到睡前」。这是无声、单次会话的交互演示。原型位于 [docs/example](docs/example)，不会随 Skill 安装。
+
+## 安装和使用
+
+在有 Skill Installer 的 Codex 中发送下面一行，完成后重新打开 Codex。
+
+```text
+$skill-installer 请从 https://github.com/YShenc233/ui-from-idea/tree/main/skills/ui-from-idea 安装 ui-from-idea
+```
+
+也可以解压安装包，把其中的 `ui-from-idea` 文件夹放进 `~/.codex/skills/`，确认其下直接有 `SKILL.md`。手动升级前保留自己的修改。若在其他智能体中使用，请确认宿主支持 Agent Skills。
+
+接下来给出一个想法即可。平台、必须保留的功能或不希望使用的服务都可以顺手补充。
+
+```text
+$ui-from-idea 门店主管每周都为员工排班发愁，我希望一眼能发现冲突，主要用电脑。
+$ui-from-idea 我想让第一次去美术馆的人在一小时内看到喜欢的作品，手机上用。
+$ui-from-idea 给独立研究者设计一个阅读工具，有些论文之间的矛盾我总是记不住。
+```
+
+## 每个新项目都重新走一遍
+
+| 步骤 | 实际要解决的问题 | 可核对的结果 |
+| --- | --- | --- |
+| 理解任务 | 用户在什么情况下打开，最怕哪一步出错 | 一条主路径、暂定假设及可推翻它的条件 |
+| [调查成熟产品](skills/ui-from-idea/references/research.md) | 同类和相邻行业如何解决同一动作 | 查阅日期、原始出处、亲眼所见、推断和舍弃理由 |
+| [核对设计工具](skills/ui-from-idea/references/tools.md) | 今天有什么能力可用，能否交付可编辑结果 | 官方文档、当前环境、实际调用与替代路径 |
+| [推演布局与视觉](skills/ui-from-idea/references/design.md) | 该把最宝贵的空间和注意力给谁 | 两到三条不同的路径与灰度对比，包含推荐依据 |
+| 制作 | 什么细节能让人少犹豫一次 | 一个按任务专门设计的可操作流程，或用户指定的设计稿 |
+| [验收](skills/ui-from-idea/references/verification.md) | 长内容、误操作和设备变化时是否仍成立 | 渲染图、操作结果、修正记录和未验证项 |
+
+## 工具边界
+
+联网调研由使用此 Skill 的智能体执行。每次任务都应核对近期官方资料和可用连接，例如 [Figma MCP](https://developers.figma.com/docs/figma-mcp-server/write-to-canvas/)、[Penpot](https://help.penpot.app/mcp/) 和 [Stitch](https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-updates/)。这些服务无需全部安装。离线或无权限时标记证据缺口，用本地能力继续。示例实际采用 HTML、SVG 和 Playwright，没有调用云端设计服务。
+
+[对比板小工具](skills/ui-from-idea/references/board.md)使用 Python 3.9+ 标准库。由智能体填写记录、绘制分区和完成产品设计。脚本只在本地校验并排版，可脱离智能体重建示例。
+
+```sh
+python -B skills/ui-from-idea/scripts/studio.py check docs/example/brief.json
+python -B skills/ui-from-idea/scripts/studio.py build docs/example/brief.json --force
+```
+
+公开案例只含原创内容和外部参考链接。项目代码和原创文档按 [MIT 许可证](LICENSE) 开源。引用的第三方产品及服务各自保留其权利。

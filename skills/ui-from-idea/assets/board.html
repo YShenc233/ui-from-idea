@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>$title · 方案对比</title>
+<style>
+*{box-sizing:border-box}html{color:#242921;background:#f8f7f1;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;--accent:#a63e1f;--rule:#cecfc3;--dim:#5b6157}
+body{max-width:1280px;margin:auto;padding:0 clamp(18px,5vw,72px) 56px;overflow-wrap:anywhere}
+header,nav,h3,.bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header,.bar{justify-content:space-between}header{border-bottom:1px solid;padding:22px 0}
+strong,em{font:600 .86rem/1.5 Consolas,monospace;letter-spacing:.08em}strong:before{content:"◒";margin-right:10px;color:var(--accent);font-size:1.3em}
+a{color:inherit;text-underline-offset:.28em;text-decoration-thickness:1px}
+nav a,.button,.links a{display:inline-flex;align-items:center;min-height:42px;font-size:.9rem}
+.button{border-radius:3px;color:white;background:#293029;padding:0 18px;text-decoration:none}a:hover,button:hover,summary:hover{color:var(--accent)}.button:hover{background:var(--accent);color:white}
+h1{font-size:clamp(2rem,4.4vw,3.6rem);letter-spacing:-.035em;line-height:1.15;margin:0 0 15px}
+h2{font-size:1.46rem;margin:0}h3{font-size:1.1rem;margin:0;gap:10px}
+em,summary,.links a{color:var(--accent)}.muted,small{color:var(--dim)}small{font-size:.86rem}
+article small{background:#deeac8;color:#344826;padding:2px 9px;border-radius:3px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;padding:44px 0 32px}
+p{margin:8px 0 0}blockquote{margin:0;color:var(--dim)}.decision{border-left:2px solid var(--accent);padding-left:22px}
+.bar{border-top:1px solid var(--rule);padding:20px 0 16px}button,summary{font:inherit;cursor:pointer}
+button{font-size:.9rem;padding:9px 12px;border:1px solid var(--rule);border-radius:3px;background:none;color:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:32px}
+.frame{background:#ebece3;display:grid;place-items:center;padding:20px 10px;margin:14px 0 18px}
+svg{display:block;max-width:100%;width:auto;height:316px;background:#fff;border-radius:9px;box-shadow:0 3px 10px #24292114}
+text{text-anchor:middle;fill:#252e28;font-weight:600}.primary{fill:#253d34}.primary+text{fill:white}
+.focus{fill:#d3e2d0}.nav{fill:#e9eae5}.support{fill:#f4ecd9}
+.links{display:flex;gap:18px}details{margin:14px 0 32px}summary{padding:9px 0}
+section{display:grid;grid-template-columns:1fr 1.3fr 1.4fr;gap:24px;border-top:1px solid var(--rule);padding:22px 0}
+section:target{background:#fff3d1}section em{margin-right:5px}.notes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+:focus-visible{outline:3px solid #994117;outline-offset:3px}
+body.mono .frame{filter:grayscale(1)}body.mono text{opacity:0}
+@media(max-width:720px){header{gap:6px;padding:14px 0}nav{gap:12px}.hero,section,.notes{grid-template-columns:1fr;gap:18px}.hero{padding:24px 0}section{gap:9px}h2{font-size:1.18rem}.bar{gap:10px}.grid{gap:18px}}
+@media print{button,nav{display:none}.grid{grid-template-columns:repeat(3,1fr)}section,article{break-inside:avoid}}
+</style>
+<header><strong>UI FROM IDEA</strong><nav><a href="#layouts">方案</a><a href="#evidence">依据</a><a href="#review">验证</a>$link</nav></header>
+<main>
+<div class="hero"><div><h1>$title</h1><blockquote>“$idea”</blockquote><p>$job</p></div>
+<div class="decision"><em>推荐 · $choice</em><p>$why</p></div></div>
+<div class="bar" id="layouts"><h2>同一件事，不同的做法</h2><button type="button" aria-pressed="false" id="compare">隐藏文字看层级</button></div>
+<div class="grid">$cards</div>
+<details><summary>设计假设与视觉方向</summary><div class="notes"><p>$assumptions</p><p>$direction</p></div></details>
+<div class="bar" id="evidence"><h2>参考与取舍</h2><small>$mode</small></div>
+<p class="muted">$limitations</p><br>
+$sources
+<div class="bar" id="review"><h2>工具与验证</h2></div>
+<div class="notes"><p>$tools</p><p>$checks</p></div>
+</main>
+<script>
+const compare = document.getElementById('compare');
+compare.onclick = () => {
+  const active = document.body.classList.toggle('mono');
+  compare.setAttribute('aria-pressed', String(active));
+  compare.textContent = active ? '恢复文字和颜色' : '隐藏文字看层级';
+};
+</script>
+</html>
