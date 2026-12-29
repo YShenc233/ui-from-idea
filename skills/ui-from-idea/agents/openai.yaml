@@ -1,4 +1,4 @@
 interface:
   display_name: "UI from Idea · 从想法到界面"
-  short_description: "从模糊想法出发，调研成熟产品的真实流程，设计并验证全新的交互界面"
-  default_prompt: "用 $ui-from-idea 从我的一句话构想开始，研究成熟产品的真实界面，比较不同操作路径，做出可交互的新设计并验证。"
+  short_description: "用一句想法启动调研，独立推演多套专业视觉方案，渲染对比并实测交互"
+  default_prompt: "用 $ui-from-idea 从我的模糊想法开始，查成熟产品和专业作品，分别推演三套原创视觉，给我看真实渲染对比并实现推荐方案。"

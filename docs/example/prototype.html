@@ -2,238 +2,28 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>夜渡 · 交互原型</title>
-<style>
-*{box-sizing:border-box}
-:root{color-scheme:dark;--sky:#0b192b;--moon:#ffdc99;--soft:#b4c8d8;--paper:#fff4dc}
-body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100svh;background:#07111e;color:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
-main{width:min(100%,460px);overflow:hidden;background:var(--sky);position:relative}
-header,.spread,.controls,.timer,.brand,footer{display:flex;align-items:center;justify-content:space-between}
-header{position:absolute;inset:max(13px,env(safe-area-inset-top)) 6% auto;z-index:1}
-.brand{gap:10px;letter-spacing:.21em;font-weight:600}
-.brand svg{width:27px;height:28px}
-button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
-button{background:none;border:none;padding:0;min-height:44px;min-width:44px;transition:background .18s,transform .18s}
-button:active{transform:scale(.96)}button:focus-visible,input:focus-visible{outline:3px solid #99e2ff;outline-offset:4px}
-header button{font-size:.85rem;letter-spacing:.04em}
-header button span{font-size:1.15rem;vertical-align:middle;margin-left:5px}
-.scene{display:block;width:100%;height:clamp(200px,39svh,385px)}
-.content{padding:0 7.5% max(16px,env(safe-area-inset-bottom))}
-.kicker{font-size:.78rem;letter-spacing:.15em;color:var(--moon);margin:0}
-h1{font:600 clamp(1.47rem,7.25vw,2.05rem)/1.4 "Songti SC",STSong,SimSun,serif;letter-spacing:.06em;margin:6px 0}
-.show{color:var(--soft);font-size:.87rem;margin:0 0 7px;letter-spacing:.04em}
-.track{position:relative;height:44px;display:grid;align-items:center}
-.rail,.rail i{border-radius:4px;height:4px;display:block}
-.rail{background:#415064;position:relative}
-.rail i{background:var(--moon);width:var(--pos)}
-.rail i:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:var(--moon);top:50%;left:var(--pos);transform:translate(-50%,-50%)}
-#range{position:absolute;left:var(--start);width:var(--span);top:-5px;height:14px;background:#ffda893b;border-inline:2px solid #ffe2a4}
-.track input{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
-.track:focus-within{outline:2px solid #99e2ff;border-radius:8px}
-.times{font: .8rem/1.4 Consolas,monospace;color:var(--soft);margin-top:-6px}
-#elapsed{color:var(--moon)}
-.controls{margin:10px auto 20px;max-width:320px;justify-content:space-evenly}
-.controls button{width:58px;height:58px;display:grid;place-items:center;border-radius:50%}
-.controls svg{width:40px;height:40px}
-#play{background:var(--moon);color:var(--sky);width:78px;height:78px}
-#play svg{width:34px;height:34px}
-.playing .playIcon,.pauseIcon{display:none}.playing .pauseIcon{display:block}
-#night,#morning{border-top:1px solid #314052;padding-top:15px}
-.timer{gap:6px}
-.timer button{font-size:.9rem;flex:1;border:1px solid #425064;border-radius:40px}
-.timer button[aria-pressed=true]{background:#ffdc99;color:var(--sky);border-color:transparent;font-weight:600}
-.timer span{margin-right:8px;font-size:.9rem}
-#status{font-size:.84rem;min-height:1.5em;margin:9px 0 0;color:var(--soft);text-align:center}
-#restore{background:#233449;border-radius:9px;width:100%;color:var(--moon);font-weight:600;letter-spacing:.04em}
-footer{font-size:.78rem;color:var(--soft);padding-top:11px;gap:10px;justify-content:center}
-footer button{color:var(--moon);font-size:.8rem}
-@media(max-width:499px){
-  main{min-height:100svh;width:100%;display:flex;flex-direction:column;justify-content:space-between}
-  .scene{flex:none;height:clamp(200px,min(49svh,108vw),500px)}
-  .content{margin-block:auto}
-}
-@media(min-width:500px){main{border-radius:28px;box-shadow:0 12px 90px #0005;margin:24px 0}}
-@media(max-height:720px){.scene{height:clamp(185px,calc(100svh - 388px),289px)}.controls{margin:5px auto 12px}#play{height:68px;width:68px}footer{padding:0}}
-@media(prefers-reduced-motion:no-preference){.playing .boat{animation:drift 6s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(6px,-2px)}}}
-@media(prefers-reduced-motion:reduce){button{transition:none}}
-</style>
+<link rel="stylesheet" href="player.css">
+<script src="player.js" defer></script>
+<title>夜渡 · 岛屿来信</title>
+<body class="folio">
 <main>
-<header><div class="brand"><svg viewBox="0 0 30 30" fill="none" stroke="#ffdc99" stroke-width="1.8" aria-hidden="true"><path d="M5 17a10 10 0 0 1 20 0M2 20Q8 17 15 20T28 20M5 25Q9 23 15 25T25 25"/></svg>夜渡</div>
-<button id="tomorrow">模拟次日 <span aria-hidden="true">↗</span></button></header>
-<svg class="scene" viewBox="0 0 440 360" preserveAspectRatio="none" aria-hidden="true">
-<defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0e1c35"/><stop offset=".45" stop-color="#214969"/><stop offset=".74" stop-color="#e2a47b"/><stop offset="1" stop-color="#ffdb9a"/></linearGradient>
-<linearGradient id="lake" x2="0" y2="1"><stop stop-color="#588795"/><stop offset=".22" stop-color="#274e69"/><stop offset="1" stop-color="#0b192b"/></linearGradient>
-<radialGradient id="halo"><stop stop-color="#ffdb8d" stop-opacity=".5"/><stop offset="1" stop-color="#ffdb8d" stop-opacity="0"/></radialGradient>
-<linearGradient id="fade" x2="0" y2="1"><stop stop-color="#0b192b" stop-opacity="0"/><stop offset="1" stop-color="#0b192b"/></linearGradient>
-<filter id="grain"><feTurbulence baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/></filter>
-</defs>
-<path fill="url(#sky)" d="M0 0h440v260H0z"/>
-<g id="stars" fill="#fff2c9"></g>
-<circle cx="281" cy="151" r="125" fill="url(#halo)"/>
-<circle id="moon" cx="281" cy="151" r="44" fill="#ffe6ae"/>
-<path fill="#f5d7aa" opacity=".34" d="M92 164l130-7 70 5-71 2zM279 179l100-9 61 7v2zM10 142l84-4 34 3z"/>
-<path fill="#57768a" d="M0 192l62-32 32 15 22-4 49 23 52-14 30 9 16-2 41 9 31-14 56-14 49-35v100H0z"/>
-<path fill="#31556f" d="M0 146l34 10 44 27 32 6 69 30 49 1 59-12 38-11 41-26 37-10 37-43v115H0z"/>
-<path fill="#193b57" d="M0 166l58 24 36 4 43 20 43 9 35 7H0zM440 151l-32 22-23 4-44 33-49 18h148z"/>
-<path fill="url(#lake)" d="M0 227h440v133H0z"/>
-<g id="light"></g>
-<path fill="#102840" d="M0 208l40 7 54 22 47 4-38 4-103 4zM440 184l-49 22-12 10-45 13 106 4z"/>
-<g class="boat" transform-origin="170 259">
-<path fill="#0b172d" d="M133 257q30 5 68 0l-11 8h-45zM148 257v-11l15-7 14 7v11z"/>
-<path fill="#ffcb73" d="M153 248h7v7h-7zm10 0h8v7h-8z"/>
-<path d="M186 257v-21m-2 0h5" stroke="#101d28" stroke-width="2"/>
-<circle cx="189" cy="239" r="2.5" fill="#ffce7e"/>
-<path d="M146 269h50m-45 5h16m-9 4h18m10-9h6" stroke="#ffcf8a" opacity=".7"/>
-</g>
-<path fill="#0d2136" d="M0 250l41 12 24 16 32 5 37 14-45 3-89-1zM440 248l-31 19-25 7-57 28 113 11z"/>
-<path fill="#0b192b" d="M0 284l35 4 44 21 62 6 59 45H0zM440 271l-62 30-25 6-64 53h151z"/>
-<path fill="#fff" opacity=".085" filter="url(#grain)" d="M0 0h440v349H0z"/>
-<path fill="url(#fade)" d="M0 288h440v72H0z"/>
-</svg>
-<div class="content">
-<p class="kicker">岛屿来信　/　EP. 024</p>
+<div class="photo"><img src="isle.png" alt="晨雾笼罩海面，孤岛上长着风吹弯的松树"></div>
+<header><strong>夜渡</strong><i>Night Ferry</i><span>№ 024</span></header>
+<section>
+<div class="kicker"><span>岛 屿 来 信</span><i></i><span>林 屿</span></div>
 <h1>潮水经过的地方</h1>
-<p class="show">林屿　·　海边的深夜散步</p>
+<div class="subtitle">Where the Tide Passes</div>
 <div class="track"><div class="rail"><i></i><b id="range" hidden></b></div>
-<input aria-label="播放进度" id="seek" type="range" min="0" max="3276" value="728"></div>
-<div class="spread times"><span id="elapsed">12:08</span><span>54:36</span></div>
-<div class="controls">
-<button id="back" aria-label="后退 15 秒"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M19 8a15 15 0 1 0 8 0M24 3l-6 5 6 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/><text x="22" y="28" text-anchor="middle" font-size="14" fill="currentColor">15</text></svg></button>
+<input aria-label="播放进度" id="seek" type="range" min="0" max="3276" value="728"></div><div class="times"><span id="elapsed">12:08</span><span>54:36</span></div>
+<div class="controls"><button id="back" aria-label="后退 15 秒"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M19 8a15 15 0 1 0 8 0M24 3l-6 5 6 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/><text x="22" y="28" text-anchor="middle" font-size="14" fill="currentColor">15</text></svg></button>
 <button id="play" aria-label="播放"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path class="playIcon" d="M7 4Q7 1 10 3L29 15Q31 16 29 18L10 30Q7 31 7 28Z"/><path class="pauseIcon" d="M6 4h7v24H6zm13 0h7v24h-7z"/></svg></button>
-<button id="forward" aria-label="前进 30 秒"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M25 8a15 15 0 1 1-8 0M20 3l6 5-6 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/><text x="22" y="28" text-anchor="middle" font-size="14" fill="currentColor">30</text></svg></button>
-</div>
-<div id="night"><div class="timer" role="group" aria-label="定时停止"><span>定时</span><button data-time="15">15 分</button><button data-time="30">30 分</button><button data-time="45">45 分</button></div></div>
+<button id="forward" aria-label="前进 30 秒"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M25 8a15 15 0 1 1-8 0M20 3l6 5-6 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/><text x="22" y="28" text-anchor="middle" font-size="14" fill="currentColor">30</text></svg></button></div>
+<div id="night" class="settings"><span>定时</span><div class="timer" role="group" aria-label="定时停止">
+<button data-time="15">15 分</button><button data-time="30">30 分</button><button data-time="45">45 分</button></div></div>
 <div id="morning" hidden><button id="restore"></button></div>
 <p id="status" role="status"></p>
-<footer>无声交互演示　·　进度仅本次有效 <button id="reset">重置</button></footer>
-</div>
+</section>
+<footer><span>无声演示</span><button id="reset">重置</button><button id="tomorrow">模拟次日 <span>↗</span></button></footer>
 </main>
-<script>
-const byId = id => document.getElementById(id);
-const seek = byId('seek'), play = byId('play'), tomorrow = byId('tomorrow');
-const timers = [...document.querySelectorAll('[data-time]')];
-const duration = Number(seek.max);
-const pct = n => 100 * n / duration + '%';
-const clock = n => [Math.floor(n / 60), n % 60].map(v => String(v).padStart(2,'0')).join(':');
-let position, start, stop, minutes, remaining, playing, morning, tick;
-// Keep the moon round while the landscape adapts to short screens.
-new ResizeObserver(([{contentRect: {width, height}}]) => {
-  const ratio = (height / 360) / (width / 440);
-  const sx = Math.min(ratio, 1), sy = Math.min(1 / ratio, 1);
-  byId('moon').setAttribute('transform', `translate(281 151) scale(${sx} ${sy}) translate(-281 -151)`);
-}).observe(document.querySelector('.scene'));
-
-let seed = 215;
-function random() {
-  seed = seed * 16807 % 2147483647;
-  return seed / 2147483647;
-}
-for (let i = 0; i < 108; i++) {
-  const x = random() * 440, y = random() * 155;
-  byId('stars').insertAdjacentHTML('beforeend', `<circle cx="${x}" cy="${y}" r="${random()+.24}" opacity="${random()*.85}"/>`);
-}
-for (let i = 0; i < 128; i++) {
-  const y = 228 + random() * 104, golden = i % 2;
-  const x = golden ? 277 + (random()-.5) * (y-157) * .52 : random()*440;
-  const width = 3 + random() * 24;
-  byId('light').insertAdjacentHTML('beforeend', `<path d="M${x-width/2} ${y}h${width}" stroke="${golden?'#ffda94':'#83aabb'}" stroke-width="${random()*2}" opacity="${random()*(340-y)/105}"/>`);
-}
-
-function paint() {
-  seek.value = position;
-  seek.setAttribute('aria-valuetext', clock(position));
-  byId('elapsed').textContent = clock(position);
-  document.body.classList.toggle('playing', playing);
-  play.setAttribute('aria-label', playing ? '暂停' : '播放');
-  const rail = document.querySelector('.rail');
-  rail.style.setProperty('--pos', pct(position));
-  rail.style.setProperty('--start', pct(Math.min(start, stop)));
-  rail.style.setProperty('--span', pct(Math.abs(stop - start)));
-  byId('range').hidden = start === null;
-  byId('morning').hidden = !morning;
-  byId('night').hidden = morning;
-  tomorrow.hidden = morning;
-  byId('restore').textContent = '回到睡前 ' + clock(start || 0) + ' 试听';
-  timers.forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.time) === minutes));
-  let message;
-  if (morning) message = '昨晚 ' + clock(start) + ' → ' + clock(stop) + '　可拖动回找';
-  else if (position === duration) message = '本集已结束，再次播放从头开始';
-  else if (start === null) message = '播放时记下起点，' + (minutes * 60 >= duration-position ? '本集结束时停止' : minutes + ' 分钟后停止');
-  else message = (playing ? '睡前标记 ' : '暂停于 ')+ clock(playing ? start : position) + '　余 ' + clock(Math.min(remaining, duration-position));
-  // Keep changing seconds out of the live region while playing.
-  byId('status').setAttribute('aria-live', playing ? 'off' : 'polite');
-  byId('status').textContent = message;
-}
-
-function pause() {
-  clearInterval(tick);
-  playing = false;
-}
-
-function showMorning() {
-  pause();
-  if (start === null) start = position;
-  if (!morning) stop = Math.min(duration, position + remaining);
-  morning = true;
-  position = stop;
-  paint();
-  byId('restore').focus({preventScroll:true});
-}
-
-function move(value) {
-  position = Math.min(duration, Math.max(0, value));
-  if (!morning && start !== null) stop = position;
-  if (position === duration) pause();
-  paint();
-}
-
-function toggle() {
-  if (playing) {
-    pause();
-  } else {
-    if (position === duration) {
-      position = 0;
-      if (!morning) { start = null; remaining = minutes * 60; }
-    }
-    if (!morning && start === null) start = stop = position;
-    playing = true;
-    tick = setInterval(() => {
-      if (!morning) remaining--;
-      move(position + 1);
-      if (!morning && (remaining <= 0 || position === duration)) showMorning();
-    }, 1000);
-  }
-  paint();
-}
-
-function reset() {
-  pause();
-  position = 728;
-  minutes = 30;
-  remaining = minutes * 60;
-  start = stop = null;
-  morning = false;
-  paint();
-}
-
-timers.forEach(b => b.onclick = () => {
-  minutes = Number(b.dataset.time);
-  remaining = minutes * 60;
-  paint();
-});
-byId('restore').onclick = () => {
-  pause();
-  move(start);
-  toggle();
-  play.focus({preventScroll:true});
-};
-byId('back').onclick = () => move(position - 15);
-byId('forward').onclick = () => move(position + 30);
-seek.oninput = () => move(Number(seek.value));
-play.onclick = toggle;
-tomorrow.onclick = showMorning;
-byId('reset').onclick = reset;
-reset();
-</script>
+</body>
 </html>

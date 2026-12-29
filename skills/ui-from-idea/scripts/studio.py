@@ -1,5 +1,7 @@
 """Create research briefs and render user-authored UI sketches. Python 3.9+, offline."""
 import argparse
+import hashlib
+import struct
 from datetime import date
 from html import escape
 import json
@@ -126,17 +128,88 @@ def source(index, ref):
             f'<br>舍弃 · {escape(ref["reject"])}</div></section>')
 
 
-def render(data, link=False):
+def local_asset(root, name, extension):
+    require(isinstance(name, str) and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*\." + extension, name),
+            f"使用同目录、英文文件名的 {extension} 文件")
+    path = root / name
+    require(path.is_file() and not path.is_symlink() and path.resolve().parent == root.resolve(),
+            f"缺少可用的本地文件 {name}")
+    return path
+
+
+def luminance(hex_code):
+    def linear(channel):
+        return channel / 12.92 if channel <= .04045 else ((channel + .055) / 1.055) ** 2.4
+    rgb = (int(hex_code[i:i+2], 16) / 255 for i in (1, 3, 5))
+    return sum(k * linear(v) for k, v in zip((.2126, .7152, .0722), rgb))
+
+
+def verify_art(data, root):
+    seen, scales = set(), set()
+    width, height = data["size"]
+    for option in data["options"]:
+        art = option.get("art")
+        words(art, "intent", "type", "layout", "color", "detail", "revision", "screen")
+        palette = items(art, "palette", 3)
+        require(all(isinstance(c, str) and re.fullmatch(r"#[\da-fA-F]{6}", c) for c in palette),
+                "颜色格式为 #RRGGBB，依次为背景、正文、强调色")
+        low, high = sorted(luminance(c) for c in palette[:2])
+        require((high + .05) / (low + .05) >= 4.5, "声明的正文与纯色背景对比度低于 4.5∶1")
+        if art.get("prototype"):
+            local_asset(root, art["prototype"], "html")
+            require(art["prototype"] != "board.html", "原型不能指回对比板")
+        image = local_asset(root, art["screen"], "png").read_bytes()
+        require(image.startswith(b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR") and b"IDAT" in image
+                and image.endswith(b"IEND\xaeB\x60\x82"), "截图需为完整 PNG")
+        w, h = struct.unpack(">II", image[16:24])
+        require(w >= width and h >= height and abs(w * height - h * width) <= max(width, height),
+                f"{art['screen']} 尺寸与目标视口不一致")
+        scales.add((w, h))
+        stamp = hashlib.sha256(image).digest()
+        require(stamp not in seen, "不同提案不能重复使用同一张截图")
+        seen.add(stamp)
+    require(len(scales) == 1, "各案必须使用同尺寸截图")
+
+
+def visual_card(index, option, data):
+    art = option["art"]
+    a = {k: escape(v) for k, v in art.items() if isinstance(v, str)}
+    colors = "".join(f'<span><i style="background:{c}"></i>{c}</span>' for c in art["palette"])
+    specs = "".join(f'<dt>{label}</dt><dd>{a[k]}</dd>' for k, label in (
+        ("type", "字体与尺度"), ("layout", "版式"), ("color", "用色"),
+        ("detail", "状态与细节"), ("revision", "评稿记录")))
+    name = escape(option["name"])
+    letters = f"{index:02}"
+    demo = a.get("prototype")
+    href = demo or a["screen"]
+    action = "试用" if demo else "看原图"
+    refs = " ".join(f'<a href="#ref-{n}">↗ {n:02}</a>' for n in option["sources"])
+    return (f'<article><div class="caption"><span class="index">{letters}</span><h2>{name}</h2>'
+            f'<a class="go" href="{href}" aria-label="{action}{name}">{action} ↗</a></div>'
+            f'<a class="screen" href="{href}"><img src="{a["screen"]}" alt="{name}实图">'
+            f'{sketch(option, data["size"])}</a><div class="meta"><h3>{a["intent"]}</h3>'
+            f'<p>{escape(option["flow"])}</p><p>取舍 · {escape(option["cost"])}</p>'
+            f'<details><summary>查看设计参数</summary><div class="palette">{colors}</div>'
+            f'<dl>{specs}</dl><a href="{a["screen"]}">原尺寸截图 ↗</a></details>'
+            f'<div class="refs">{refs}</div></div></article>')
+
+
+def render(data, link=False, root=None, visual=False):
     validate(data)
+    use_art = visual or any("art" in o for o in data["options"])
+    if use_art:
+        verify_art(data, root or Path.cwd())
+    template = ASSET.with_name("gallery.html") if use_art else ASSET
+    draw = visual_card if use_art else card
     fields = {k: escape(v) for k, v in data.items() if isinstance(v, str)}
     fields.update(
-        cards="".join(card(i, opt, data) for i, opt in enumerate(data["options"], 1)),
+        cards="".join(draw(i, opt, data) for i, opt in enumerate(data["options"], 1)),
         sources="".join(source(i, ref) for i, ref in enumerate(data["evidence"], 1)) or "尚无可核实的来源。",
         mode={"offline": "离线假设", "limited": "部分证据", "researched": "已查阅来源"}[data["status"]],
         choice=escape(data["options"][data["pick"] - 1]["name"]),
         link='<a class="button" href="prototype.html">体验原型 ↗</a>' if link else "",
     )
-    return Template(ASSET.read_text(encoding="utf-8")).substitute(fields)
+    return Template(template.read_text(encoding="utf-8")).substitute(fields)
 
 
 def main():
@@ -149,6 +222,7 @@ def main():
     for name in ("check", "build"):
         cmd = commands.add_parser(name)
         cmd.add_argument("brief", type=Path)
+        cmd.add_argument("--visual", action="store_true", help="要求每个方向有设计规格和实图")
         if name == "build":
             cmd.add_argument("--force", action="store_true", help="允许更新同目录的 board.html")
     args = parser.parse_args()
@@ -160,12 +234,12 @@ def main():
     else:
         data = json.loads(args.brief.read_text(encoding="utf-8-sig"))
         if args.action == "check":
-            validate(data)
+            render(data, root=args.brief.parent, visual=args.visual)
             print("OK", args.brief)
             return
         dest = args.brief.parent / "board.html"
         require(dest.resolve() != args.brief.resolve() and not dest.is_symlink(), "不可覆盖输入或链接")
-        body = render(data, (dest.parent / "prototype.html").is_file())
+        body = render(data, (dest.parent / "prototype.html").is_file(), dest.parent, args.visual)
     with dest.open("w" if getattr(args, "force", False) else "x", encoding="utf-8", newline="\n") as stream:
         stream.write(body.rstrip() + "\n")
     print(dest)

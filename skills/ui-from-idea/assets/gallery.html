@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>$title · UI from Idea</title>
+<style>
+*{box-sizing:border-box}
+:root{background:#f1f1ee;color:#191b1c;font:16px/1.65 "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;--muted:#545954;--line:#c8cbc6}
+body{max-width:1376px;margin:0 auto;padding:0 clamp(20px,4.2vw,72px) 64px;overflow-wrap:anywhere}
+header,.brand,.title,.controls,.caption,.palette,.refs,nav{display:flex;align-items:center}
+header{min-height:80px;gap:28px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.brand{font-size:1.3rem;font-weight:650;letter-spacing:-.06em;gap:10px}
+.brand svg{width:29px;height:28px}
+.title{gap:12px;border-left:1px solid var(--line);padding-left:28px}
+.title h1{font-size:1.12rem;margin:0;font-weight:600}
+.title span,.index,small{font-size:.82rem;color:var(--muted)}
+.controls{gap:22px;margin-left:auto}
+nav{gap:6px}
+a{color:inherit;text-decoration:none}
+button,nav a,summary,.go,.refs a{cursor:pointer;font:inherit;font-size:.9rem;min-height:44px;line-height:44px}
+button{background:none;color:var(--muted);border:0;padding:0 10px;position:relative}
+button[aria-pressed="true"]{color:#141714;font-weight:600}
+button[aria-pressed="true"]:after{content:"";position:absolute;bottom:2px;left:10px;right:10px;height:2px;background:currentColor}
+.controls>a{font-size:.87rem}
+a:hover,button:hover,summary:hover{text-decoration:underline;text-underline-offset:.3em}
+:focus-visible{outline:3px solid #175bc4;outline-offset:3px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:clamp(18px,3vw,50px)}
+.caption{min-height:74px;gap:13px}
+.index,em{font:normal .84rem Consolas,monospace;color:var(--muted)}
+h2,h3{font-size:1.05rem;margin:0;letter-spacing:.015em;font-weight:600}
+.go{margin-left:auto;color:var(--muted)}
+.screen{display:block;border-radius:14px;overflow:hidden;outline:1px solid #191b1c12;outline-offset:-1px}
+.screen img,.screen svg{width:100%;display:block}
+.screen svg,.structure img{display:none}
+.structure .screen svg{display:block;background:white}
+.gray .screen img{filter:grayscale(1)}
+.gray .caption h2,.gray .go{visibility:hidden}
+.primary{fill:#303437}.nav{fill:#e4e5e2}.support{fill:#d4d5d0}.focus{fill:#afb3ae}
+text{text-anchor:middle;fill:#121311}.primary+text{fill:white}
+.meta{margin-top:24px}
+p{margin:10px 0;color:var(--muted)}
+.meta p{font-size:.94rem}
+summary{border-top:1px solid var(--line);margin-top:16px}
+.palette{flex-wrap:wrap;gap:14px;margin:10px 0 18px}
+.palette span{display:grid;gap:4px;font: .8rem Consolas,monospace}
+.palette i{display:block;width:100%;height:24px;border:1px solid #16121612;border-radius:4px}
+dt{font-weight:600}dd{margin:4px 0 12px;color:var(--muted);font-size:.92rem}
+.refs{gap:14px;color:var(--muted)}
+details a,.note a,section a{text-decoration:underline;text-underline-offset:.22em}
+.note{border-top:1px solid var(--line);padding:26px 0 16px;display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
+.note h2{font-size:1.2rem}
+section{display:grid;grid-template-columns:1fr 1.3fr 1.4fr;gap:28px;border-top:1px solid var(--line);padding:22px 0}
+section:target{background:#fff9d9}section em{margin-right:5px}
+@media(max-width:950px){header{gap:14px;padding:14px 0}.title{padding-left:14px}.controls{gap:10px}.title span{display:none}}
+@media(max-width:760px){body{max-width:540px}.controls{width:100%;margin:0;justify-content:space-between}nav button{padding:0 6px}header{gap:4px 16px;padding:15px 0 7px}.title span{display:inline}.caption{min-height:60px}.meta{margin-top:16px}.gallery,.note,section{grid-template-columns:1fr;gap:12px}}
+@media(max-width:380px){.title span{display:none}}
+@media print{button,.controls{display:none}article,section{break-inside:avoid}}
+</style>
+<header>
+<div class="brand"><svg viewBox="0 0 30 28" aria-hidden="true"><path fill="currentColor" d="M0 21L10 1h6L6 21zm8 4L20 1h6L14 25zm9 2L30 1v12l-7 14z"/></svg>UI from Idea</div>
+<div class="title"><h1>$title</h1><span>视觉提案</span></div>
+<div class="controls">
+<nav aria-label="比较模式">
+<button data-mode="art" aria-pressed="true">实图</button>
+<button data-mode="gray" aria-pressed="false">灰度盲看</button>
+<button data-mode="structure" aria-pressed="false">线框</button>
+</nav>
+<a href="#decision">设计依据 ↓</a>
+</div>
+</header>
+<main>
+<div class="gallery">$cards</div>
+<div id="decision" class="note">
+<div><h2>“$idea”</h2><p>$job</p><p>$assumptions</p></div>
+<div><h2>建议先试 · $choice</h2><p>$why</p><p>$direction</p></div>
+</div>
+<div class="note"><h2>参考与取舍</h2><div><small>$mode</small><p>$limitations</p></div></div>
+$sources
+<div class="note"><div><h2>制作工具</h2><p>$tools</p></div><div><h2>实际验证</h2><p>$checks</p></div></div>
+</main>
+<script>
+const buttons = document.querySelectorAll('button[data-mode]');
+for (const control of buttons) {
+  control.onclick = () => {
+    document.body.className = control.dataset.mode;
+    for (const button of buttons) button.setAttribute('aria-pressed', String(control === button));
+  };
+}
+</script>
+</html>

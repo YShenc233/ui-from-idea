@@ -1,58 +1,91 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>夜渡 · 方案对比</title>
+<title>夜渡 · UI from Idea</title>
 <style>
-*{box-sizing:border-box}html{color:#242921;background:#f8f7f1;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;--accent:#a63e1f;--rule:#cecfc3;--dim:#5b6157}
-body{max-width:1280px;margin:auto;padding:0 clamp(18px,5vw,72px) 56px;overflow-wrap:anywhere}
-header,nav,h3,.bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-header,.bar{justify-content:space-between}header{border-bottom:1px solid;padding:22px 0}
-strong,em{font:600 .86rem/1.5 Consolas,monospace;letter-spacing:.08em}strong:before{content:"◒";margin-right:10px;color:var(--accent);font-size:1.3em}
-a{color:inherit;text-underline-offset:.28em;text-decoration-thickness:1px}
-nav a,.button,.links a{display:inline-flex;align-items:center;min-height:42px;font-size:.9rem}
-.button{border-radius:3px;color:white;background:#293029;padding:0 18px;text-decoration:none}a:hover,button:hover,summary:hover{color:var(--accent)}.button:hover{background:var(--accent);color:white}
-h1{font-size:clamp(2rem,4.4vw,3.6rem);letter-spacing:-.035em;line-height:1.15;margin:0 0 15px}
-h2{font-size:1.46rem;margin:0}h3{font-size:1.1rem;margin:0;gap:10px}
-em,summary,.links a{color:var(--accent)}.muted,small{color:var(--dim)}small{font-size:.86rem}
-article small{background:#deeac8;color:#344826;padding:2px 9px;border-radius:3px}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;padding:44px 0 32px}
-p{margin:8px 0 0}blockquote{margin:0;color:var(--dim)}.decision{border-left:2px solid var(--accent);padding-left:22px}
-.bar{border-top:1px solid var(--rule);padding:20px 0 16px}button,summary{font:inherit;cursor:pointer}
-button{font-size:.9rem;padding:9px 12px;border:1px solid var(--rule);border-radius:3px;background:none;color:inherit}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:32px}
-.frame{background:#ebece3;display:grid;place-items:center;padding:20px 10px;margin:14px 0 18px}
-svg{display:block;max-width:100%;width:auto;height:316px;background:#fff;border-radius:9px;box-shadow:0 3px 10px #24292114}
-text{text-anchor:middle;fill:#252e28;font-weight:600}.primary{fill:#253d34}.primary+text{fill:white}
-.focus{fill:#d3e2d0}.nav{fill:#e9eae5}.support{fill:#f4ecd9}
-.links{display:flex;gap:18px}details{margin:14px 0 32px}summary{padding:9px 0}
-section{display:grid;grid-template-columns:1fr 1.3fr 1.4fr;gap:24px;border-top:1px solid var(--rule);padding:22px 0}
-section:target{background:#fff3d1}section em{margin-right:5px}.notes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-:focus-visible{outline:3px solid #994117;outline-offset:3px}
-body.mono .frame{filter:grayscale(1)}body.mono text{opacity:0}
-@media(max-width:720px){header{gap:6px;padding:14px 0}nav{gap:12px}.hero,section,.notes{grid-template-columns:1fr;gap:18px}.hero{padding:24px 0}section{gap:9px}h2{font-size:1.18rem}.bar{gap:10px}.grid{gap:18px}}
-@media print{button,nav{display:none}.grid{grid-template-columns:repeat(3,1fr)}section,article{break-inside:avoid}}
+*{box-sizing:border-box}
+:root{background:#f1f1ee;color:#191b1c;font:16px/1.65 "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;--muted:#545954;--line:#c8cbc6}
+body{max-width:1376px;margin:0 auto;padding:0 clamp(20px,4.2vw,72px) 64px;overflow-wrap:anywhere}
+header,.brand,.title,.controls,.caption,.palette,.refs,nav{display:flex;align-items:center}
+header{min-height:80px;gap:28px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.brand{font-size:1.3rem;font-weight:650;letter-spacing:-.06em;gap:10px}
+.brand svg{width:29px;height:28px}
+.title{gap:12px;border-left:1px solid var(--line);padding-left:28px}
+.title h1{font-size:1.12rem;margin:0;font-weight:600}
+.title span,.index,small{font-size:.82rem;color:var(--muted)}
+.controls{gap:22px;margin-left:auto}
+nav{gap:6px}
+a{color:inherit;text-decoration:none}
+button,nav a,summary,.go,.refs a{cursor:pointer;font:inherit;font-size:.9rem;min-height:44px;line-height:44px}
+button{background:none;color:var(--muted);border:0;padding:0 10px;position:relative}
+button[aria-pressed="true"]{color:#141714;font-weight:600}
+button[aria-pressed="true"]:after{content:"";position:absolute;bottom:2px;left:10px;right:10px;height:2px;background:currentColor}
+.controls>a{font-size:.87rem}
+a:hover,button:hover,summary:hover{text-decoration:underline;text-underline-offset:.3em}
+:focus-visible{outline:3px solid #175bc4;outline-offset:3px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:clamp(18px,3vw,50px)}
+.caption{min-height:74px;gap:13px}
+.index,em{font:normal .84rem Consolas,monospace;color:var(--muted)}
+h2,h3{font-size:1.05rem;margin:0;letter-spacing:.015em;font-weight:600}
+.go{margin-left:auto;color:var(--muted)}
+.screen{display:block;border-radius:14px;overflow:hidden;outline:1px solid #191b1c12;outline-offset:-1px}
+.screen img,.screen svg{width:100%;display:block}
+.screen svg,.structure img{display:none}
+.structure .screen svg{display:block;background:white}
+.gray .screen img{filter:grayscale(1)}
+.gray .caption h2,.gray .go{visibility:hidden}
+.primary{fill:#303437}.nav{fill:#e4e5e2}.support{fill:#d4d5d0}.focus{fill:#afb3ae}
+text{text-anchor:middle;fill:#121311}.primary+text{fill:white}
+.meta{margin-top:24px}
+p{margin:10px 0;color:var(--muted)}
+.meta p{font-size:.94rem}
+summary{border-top:1px solid var(--line);margin-top:16px}
+.palette{flex-wrap:wrap;gap:14px;margin:10px 0 18px}
+.palette span{display:grid;gap:4px;font: .8rem Consolas,monospace}
+.palette i{display:block;width:100%;height:24px;border:1px solid #16121612;border-radius:4px}
+dt{font-weight:600}dd{margin:4px 0 12px;color:var(--muted);font-size:.92rem}
+.refs{gap:14px;color:var(--muted)}
+details a,.note a,section a{text-decoration:underline;text-underline-offset:.22em}
+.note{border-top:1px solid var(--line);padding:26px 0 16px;display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
+.note h2{font-size:1.2rem}
+section{display:grid;grid-template-columns:1fr 1.3fr 1.4fr;gap:28px;border-top:1px solid var(--line);padding:22px 0}
+section:target{background:#fff9d9}section em{margin-right:5px}
+@media(max-width:950px){header{gap:14px;padding:14px 0}.title{padding-left:14px}.controls{gap:10px}.title span{display:none}}
+@media(max-width:760px){body{max-width:540px}.controls{width:100%;margin:0;justify-content:space-between}nav button{padding:0 6px}header{gap:4px 16px;padding:15px 0 7px}.title span{display:inline}.caption{min-height:60px}.meta{margin-top:16px}.gallery,.note,section{grid-template-columns:1fr;gap:12px}}
+@media(max-width:380px){.title span{display:none}}
+@media print{button,.controls{display:none}article,section{break-inside:avoid}}
 </style>
-<header><strong>UI FROM IDEA</strong><nav><a href="#layouts">方案</a><a href="#evidence">依据</a><a href="#review">验证</a><a class="button" href="prototype.html">体验原型 ↗</a></nav></header>
+<header>
+<div class="brand"><svg viewBox="0 0 30 28" aria-hidden="true"><path fill="currentColor" d="M0 21L10 1h6L6 21zm8 4L20 1h6L14 25zm9 2L30 1v12l-7 14z"/></svg>UI from Idea</div>
+<div class="title"><h1>夜渡</h1><span>视觉提案</span></div>
+<div class="controls">
+<nav aria-label="比较模式">
+<button data-mode="art" aria-pressed="true">实图</button>
+<button data-mode="gray" aria-pressed="false">灰度盲看</button>
+<button data-mode="structure" aria-pressed="false">线框</button>
+</nav>
+<a href="#decision">设计依据 ↓</a>
+</div>
+</header>
 <main>
-<div class="hero"><div><h1>夜渡</h1><blockquote>“想睡前听会儿播客，第二天还能找回昨晚听到哪儿。”</blockquote><p>关灯前单手开始，次日能在睡前起点和停止处之间试听。</p></div>
-<div class="decision"><em>推荐 · 从声音开始</em><p>把最大的触控区留给播放。定时开始时留下一个刻度，次日用它圈出可能听过的范围。如果大多数人早晨先找片段，优先考虑第三案。</p></div></div>
-<div class="bar" id="layouts"><h2>同一件事，不同的做法</h2><button type="button" aria-pressed="false" id="compare">隐藏文字看层级</button></div>
-<div class="grid"><article id="option-1"><h3><em>01</em> 从声音开始<small>推荐</small></h3><div class="frame"><svg viewBox="0 0 390 720" role="img" aria-label="从声音开始分区示意"><rect class="nav" x="16" y="16" width="358" height="54" rx="9.0"/><text x="195.0" y="43.0" dy=".35em" font-size="24.38">夜渡      次日</text><rect class="focus" x="16" y="84" width="358" height="248" rx="10"/><text x="195.0" y="208.0" dy=".35em" font-size="24.38">本集 · 海上月色</text><rect class="support" x="16" y="346" width="358" height="68" rx="10"/><text x="195.0" y="380.0" dy=".35em" font-size="24.38">节目与标题</text><rect class="focus" x="16" y="428" width="358" height="60" rx="10"/><text x="195.0" y="458.0" dy=".35em" font-size="24.38">睡前标记  ──  进度</text><rect class="nav" x="16" y="502" width="88" height="92" rx="10"/><text x="60.0" y="548.0" dy=".35em" font-size="24.38">−15</text><rect class="primary" x="116" y="502" width="158" height="92" rx="10"/><text x="195.0" y="548.0" dy=".35em" font-size="24.38">播放</text><rect class="nav" x="286" y="502" width="88" height="92" rx="10"/><text x="330.0" y="548.0" dy=".35em" font-size="24.38">+30</text><rect class="support" x="16" y="610" width="358" height="94" rx="10"/><text x="195.0" y="657.0" dy=".35em" font-size="24.38">15     30     45 分</text></svg></div><p>打开上次的单集 → 一键定时播放 → 次日沿进度条回到睡前。</p><p class="muted">代价 · 想换节目时需要额外的选择入口。</p><div class="links"><a href="#ref-1">↗ 01</a> <a href="#ref-2">↗ 02</a> <a href="#ref-3">↗ 03</a> <a href="#ref-4">↗ 04</a></div></article><article id="option-2"><h3><em>02</em> 从时间开始</h3><div class="frame"><svg viewBox="0 0 390 720" role="img" aria-label="从时间开始分区示意"><rect class="nav" x="16" y="16" width="358" height="62" rx="10"/><text x="195.0" y="47.0" dy=".35em" font-size="24.38">今晚听多久？</text><rect class="focus" x="16" y="92" width="358" height="216" rx="10"/><text x="195.0" y="200.0" dy=".35em" font-size="24.38">30 分钟</text><rect class="support" x="16" y="322" width="110" height="84" rx="10"/><text x="71.0" y="364.0" dy=".35em" font-size="24.38">15 分</text><rect class="support" x="140" y="322" width="110" height="84" rx="10"/><text x="195.0" y="364.0" dy=".35em" font-size="24.38">30 分</text><rect class="support" x="264" y="322" width="110" height="84" rx="10"/><text x="319.0" y="364.0" dy=".35em" font-size="24.38">45 分</text><rect class="nav" x="16" y="422" width="358" height="88" rx="10"/><text x="195.0" y="466.0" dy=".35em" font-size="24.38">待播 · 上次的单集</text><rect class="nav" x="16" y="522" width="358" height="76" rx="10"/><text x="195.0" y="560.0" dy=".35em" font-size="24.38">上次播放范围</text><rect class="primary" x="16" y="612" width="358" height="92" rx="10"/><text x="195.0" y="658.0" dy=".35em" font-size="24.38">开始计时并播放</text></svg></div><p>先挑今晚还想听多久 → 核对将要播放的内容 → 启动定时。</p><p class="muted">代价 · 习惯固定时长的人每晚都要重新确认。</p><div class="links"><a href="#ref-1">↗ 01</a> <a href="#ref-4">↗ 04</a></div></article><article id="option-3"><h3><em>03</em> 从记忆开始</h3><div class="frame"><svg viewBox="0 0 390 720" role="img" aria-label="从记忆开始分区示意"><rect class="nav" x="16" y="16" width="358" height="62" rx="10"/><text x="195.0" y="47.0" dy=".35em" font-size="24.38">昨晚听到哪？</text><rect class="focus" x="16" y="92" width="358" height="120" rx="10"/><text x="195.0" y="152.0" dy=".35em" font-size="24.38">睡前 12:08</text><rect class="primary" x="16" y="224" width="358" height="88" rx="10"/><text x="195.0" y="268.0" dy=".35em" font-size="24.38">回到起点试听</text><rect class="focus" x="16" y="324" width="358" height="122" rx="10"/><text x="195.0" y="385.0" dy=".35em" font-size="24.38">停止 42:08</text><rect class="support" x="16" y="458" width="358" height="76" rx="10"/><text x="195.0" y="496.0" dy=".35em" font-size="24.38">从停止处继续</text><rect class="nav" x="16" y="548" width="358" height="72" rx="10"/><text x="195.0" y="584.0" dy=".35em" font-size="21.13">−15       进度       +30</text><rect class="nav" x="16" y="634" width="358" height="70" rx="10"/><text x="195.0" y="669.0" dy=".35em" font-size="24.38">今晚定时 30 分</text></svg></div><p>先看昨夜留下的时间段 → 前后试探 → 从熟悉的片段继续。</p><p class="muted">代价 · 第一次打开没有历史时，首屏缺少重心。</p><div class="links"><a href="#ref-2">↗ 02</a> <a href="#ref-3">↗ 03</a></div></article></div>
-<details><summary>设计假设与视觉方向</summary><div class="notes"><p>假定已有未听完的单集，常用 30 分钟定时。真正入睡的时间无法推断，因此保留一段可回找的范围。</p><p>海上的月亮和进度条上的金色圆点呼应。深靛底、暖白正文、杏黄操作。宋体只给标题，时间用等宽数字。大图在小屏让出高度，播放动效支持减弱。</p></div></details>
-<div class="bar" id="evidence"><h2>参考与取舍</h2><small>已查阅来源</small></div>
-<p class="muted">以下是公开资料，未登录或实操这些应用。Libby 的回看图为阅读场景。跨夜保留时间段是本方案的假设，不代表已验证用户习惯。</p><br>
-<section id="ref-1"><div><em>01</em> <a href="https://support.pocketcasts.com/knowledge-base/sleep-timer/" rel="noreferrer" target="_blank">Pocket Casts · iOS 播放 ↗</a><br><small>看图 · 2026-12-29</small></div><div>官方局部图中，播放键居中，跳转在两侧，定时图标在下方工具栏。说明列出定时预设。</div><div>借鉴 · 熟悉的播放与跳转顺序，降低夜间定位成本。<br>舍弃 · 睡前最常用的时长不藏在图标后面。</div></section><section id="ref-2"><div><em>02</em> <a href="https://support.apple.com/guide/iphone/play-podcasts-on-iphone-iph3a22707a5/ios" rel="noreferrer" target="_blank">Apple 播客 · iPhone ↗</a><br><small>文档 · 2026-12-29</small></div><div>指南说明可从底部迷你播放器展开，支持回退 15 秒和前进 30 秒。</div><div>借鉴 · 回找内容时支持短距离试探。<br>舍弃 · 已知播放对象时，跳过展开播放器这一步。</div></section><section id="ref-3"><div><em>03</em> <a href="https://help.libbyapp.com/en-us/6285.htm" rel="noreferrer" target="_blank">Libby · 位置回看 ↗</a><br><small>看图 · 2026-12-29</small></div><div>官方阅读示意图在时间线下方给出上个位置和历史入口。说明指出关闭书目会清空近期位置。</div><div>借鉴 · 让过去的位置和当前进度同时可见。<br>舍弃 · 不依赖完整的历史列表，单独标出睡前起点。</div></section><section id="ref-4"><div><em>04</em> <a href="https://help.libbyapp.com/en-us/6049.htm" rel="noreferrer" target="_blank">Libby · 有声书定时 ↗</a><br><small>看图 · 2026-12-29</small></div><div>定时面板左列为预设，右侧是垂直微调控件。</div><div>借鉴 · 给出明确的分钟数，减少估算。<br>舍弃 · 以三个常用时长替代需要盯着屏幕的微调。</div></section>
-<div class="bar" id="review"><h2>工具与验证</h2></div>
-<div class="notes"><p>本地 SVG 绘制海景，HTML 实现交互，Playwright 驱动 Chromium 验证。2026-12-29 核对了 Figma MCP 与 Google Stitch 的官方资料，当前没有连接这两个服务。</p><p>在 Chromium 的 320、375、390、430、768、1440 px 宽度检查首屏、灰度对比与原型入口，走通播放、定时、次日回找、快退快进、重置与减少动效。短屏月亮变扁已修正并复看。无声、无跨会话保存，未做真机或真人可用性验证。</p></div>
+<div class="gallery"><article><div class="caption"><span class="index">01</span><h2>海岛画刊</h2><a class="go" href="prototype.html" aria-label="试用海岛画刊">试用 ↗</a></div><a class="screen" href="prototype.html"><img src="prototype.png" alt="海岛画刊实图"><svg viewBox="0 0 390 844" role="img" aria-label="海岛画刊分区示意"><rect class="nav" x="20" y="18" width="350" height="50" rx="8.333333333333334"/><text x="195.0" y="43.0" dy=".35em" font-size="24.00">夜渡　·　024</text><rect class="focus" x="20" y="80" width="350" height="306" rx="10"/><text x="195.0" y="233.0" dy=".35em" font-size="24.38">摄影封面</text><rect class="support" x="20" y="400" width="350" height="110" rx="10"/><text x="195.0" y="455.0" dy=".35em" font-size="24.38">刊名与本集标题</text><rect class="nav" x="20" y="520" width="350" height="52" rx="8.666666666666666"/><text x="195.0" y="546.0" dy=".35em" font-size="24.38">播放进度</text><rect class="nav" x="20" y="586" width="94" height="98" rx="10"/><text x="67.0" y="635.0" dy=".35em" font-size="24.38">−15</text><rect class="primary" x="126" y="586" width="138" height="98" rx="10"/><text x="195.0" y="635.0" dy=".35em" font-size="24.38">播放</text><rect class="nav" x="276" y="586" width="94" height="98" rx="10"/><text x="323.0" y="635.0" dy=".35em" font-size="24.38">+30</text><rect class="support" x="20" y="696" width="350" height="82" rx="10"/><text x="195.0" y="737.0" dy=".35em" font-size="24.38">定时 · 15 / 30 / 45</text><rect class="nav" x="20" y="790" width="350" height="36" rx="6.0"/><text x="195.0" y="808.0" dy=".35em" font-size="17.28">次日</text></svg></a><div class="meta"><h3>先认出今晚要听的节目</h3><p>从正在听的节目进入，一键播放。看到海面淡出的位置，手自然移到下方播放区。</p><p>取舍 · 需要质量稳定的图片，标题叠放区要单独核对对比度。</p><details><summary>查看设计参数</summary><div class="palette"><span><i style="background:#0B201E"></i>#0B201E</span><span><i style="background:#FFF5DF"></i>#FFF5DF</span><span><i style="background:#F9C478"></i>#F9C478</span></div><dl><dt>字体与尺度</dt><dd>标题用 Noto Serif SC 560 字重，390 px 屏下为 36.5 / 47.4 px。英文副题用 Georgia 斜体，13 px 辅助字。</dd><dt>版式</dt><dd>图像占屏高约 61%，文字从靠左 7.3% 处起排。岛屿落在右上，操作区不压在海平线上。</dd><dt>用色</dt><dd>用松绿延伸海面，米色保留文字和播放键，橙色只用于回听标记。</dd><dt>状态与细节</dt><dd>播放键和进度端点共用圆形。次日回看时将区间两端钉在进度线上。</dd><dt>评稿记录</dt><dd>第一版的小字落在海面亮纹附近。提前加深图片底部过渡，复看 320 与 390 px 的标题层级。</dd></dl><a href="prototype.png">原尺寸截图 ↗</a></details><div class="refs"><a href="#ref-1">↗ 01</a> <a href="#ref-2">↗ 02</a> <a href="#ref-5">↗ 05</a></div></div></article><article><div class="caption"><span class="index">02</span><h2>床头计时器</h2><a class="go" href="interval.html" aria-label="试用床头计时器">试用 ↗</a></div><a class="screen" href="interval.html"><img src="interval.png" alt="床头计时器实图"><svg viewBox="0 0 390 844" role="img" aria-label="床头计时器分区示意"><rect class="nav" x="20" y="22" width="350" height="74" rx="10"/><text x="195.0" y="59.0" dy=".35em" font-size="24.38">睡眠定时</text><rect class="focus" x="30" y="110" width="330" height="340" rx="10"/><text x="195.0" y="280.0" dy=".35em" font-size="24.38">剩余时间</text><rect class="primary" x="20" y="464" width="350" height="64" rx="10"/><text x="195.0" y="496.0" dy=".35em" font-size="24.38">15  /  30  /  45 分</text><rect class="support" x="20" y="540" width="350" height="128" rx="10"/><text x="195.0" y="604.0" dy=".35em" font-size="24.38">本集与进度</text><rect class="nav" x="20" y="680" width="350" height="78" rx="10"/><text x="195.0" y="719.0" dy=".35em" font-size="24.38">播放控制</text><rect class="nav" x="20" y="772" width="350" height="50" rx="8.333333333333334"/><text x="195.0" y="797.0" dy=".35em" font-size="24.00">次日</text></svg></a><div class="meta"><h3>先知道多久后会停</h3><p>先选 15、30 或 45 分钟，再按播放。计时中随时能看见还剩多久。</p><p>取舍 · 大表盘压缩了节目展示空间，浅色界面需要在夜间真机上确认亮度。</p><details><summary>查看设计参数</summary><div class="palette"><span><i style="background:#F3F1E9"></i>#F3F1E9</span><span><i style="background:#1E201D"></i>#1E201D</span><span><i style="background:#EC4B18"></i>#EC4B18</span></div><dl><dt>字体与尺度</dt><dd>Space Grotesk 560 约 55 / 55 px，字距 −0.034 em。本集名为 Noto Sans SC 650，约 20 / 30 px。</dd><dt>版式</dt><dd>圆形标尺居中，预设时长共享下方基线。小屏减小表盘并移去表内小字，保留 44 px 高的时间选项。</dd><dt>用色</dt><dd>暖白底和炭黑数字形成高反差，橙色标出计时读数和操作中的位置。</dd><dt>状态与细节</dt><dd>每半分钟占一格。选定时间后刻度跟着变化，次日表盘显示播放位置。</dd><dt>评稿记录</dt><dd>原数字字距 −0.07 em，冒号太紧。调开后复看。短屏初版高 595 px，压缩刻度区后 568 px 可完整显示。</dd></dl><a href="interval.png">原尺寸截图 ↗</a></details><div class="refs"><a href="#ref-1">↗ 01</a> <a href="#ref-4">↗ 04</a> <a href="#ref-6">↗ 06</a></div></div></article><article><div class="caption"><span class="index">03</span><h2>潮汐回放</h2><a class="go" href="trace.html" aria-label="试用潮汐回放">试用 ↗</a></div><a class="screen" href="trace.html"><img src="trace.png" alt="潮汐回放实图"><svg viewBox="0 0 390 844" role="img" aria-label="潮汐回放分区示意"><rect class="nav" x="20" y="16" width="350" height="54" rx="9.0"/><text x="195.0" y="43.0" dy=".35em" font-size="24.38">听音记录</text><rect class="focus" x="20" y="84" width="350" height="120" rx="10"/><text x="195.0" y="144.0" dy=".35em" font-size="24.38">12:08　→　42:08</text><rect class="primary" x="20" y="216" width="350" height="254" rx="10"/><text x="195.0" y="343.0" dy=".35em" font-size="24.38">时间范围 · 拖动回找</text><rect class="support" x="20" y="482" width="350" height="115" rx="10"/><text x="195.0" y="539.5" dy=".35em" font-size="24.38">本集信息</text><rect class="nav" x="20" y="610" width="350" height="58" rx="9.666666666666666"/><text x="195.0" y="639.0" dy=".35em" font-size="24.38">定时</text><rect class="support" x="20" y="680" width="210" height="72" rx="10"/><text x="125.0" y="716.0" dy=".35em" font-size="24.38">从此处播放</text><rect class="nav" x="242" y="680" width="128" height="72" rx="10"/><text x="306.0" y="716.0" dy=".35em" font-size="18.76">−15   +30</text><rect class="nav" x="20" y="766" width="350" height="58" rx="9.666666666666666"/><text x="195.0" y="795.0" dy=".35em" font-size="24.38">次日</text></svg></a><div class="meta"><h3>先看明白会听到哪里</h3><p>预览即将播放的区间，次日看着两条边界拖动，找回熟悉的片段。</p><p>取舍 · 需要理解起止时间，第一次用会比直接按播放多读一行。</p><details><summary>查看设计参数</summary><div class="palette"><span><i style="background:#162EB0"></i>#162EB0</span><span><i style="background:#F7F6FF"></i>#F7F6FF</span><span><i style="background:#EDFF99"></i>#EDFF99</span></div><dl><dt>字体与尺度</dt><dd>IBM Plex Mono 400，起止时间约 44 / 60 px，等宽数字保持对齐。中文标题用 Noto Sans SC 650，约 29 / 43 px。</dd><dt>版式</dt><dd>两端时间并排，曲线延伸到屏幕外缘。进度尺两侧各留 6.4%，播放键从左侧起排。</dd><dt>用色</dt><dd>群青置底，浅色潮线只作节奏。黄绿色表示与时间范围相关的数字、滑块和选择。</dd><dt>状态与细节</dt><dd>拖动曲线区域即可改变进度。虚线边界表示当前预期或昨晚的实际模拟区间。</dd><dt>评稿记录</dt><dd>第一版的色块遮住部分波纹，短屏还多出 28 px。改为渐隐底纹，缩短曲线区，复测拖动与短屏。</dd></dl><a href="trace.png">原尺寸截图 ↗</a></details><div class="refs"><a href="#ref-2">↗ 02</a> <a href="#ref-3">↗ 03</a> <a href="#ref-7">↗ 07</a></div></div></article></div>
+<div id="decision" class="note">
+<div><h2>“想睡前听会儿播客，第二天还能找回昨晚听到哪儿。”</h2><p>关灯前单手开始，次日能在睡前起点和停止处之间试听。</p><p>假定已有未听完的单集，常用 30 分钟定时。真正入睡的时间无法推断，因此保留一段可回找的范围。</p></div>
+<div><h2>建议先试 · 海岛画刊</h2><p>若主要在睡前单手继续收听，先试画刊版。它把内容和播放放得最近。经常调整时长时选计时器，早晨更关心找回片段时选潮汐回放。</p><p>三案都用同一期节目，初始进度 12:08、时长 54:36、默认定时 30 分钟。开始时记下进度，次日可以退回或拖动试听。</p></div>
+</div>
+<div class="note"><h2>参考与取舍</h2><div><small>已查阅来源</small><p>参考限公开作品图与说明文档，未登录这些产品。三个方向为独立设计。没有任何参考作者参与或认可。</p></div></div>
+<section id="ref-1"><div><em>01</em> <a href="https://support.pocketcasts.com/knowledge-base/sleep-timer/" rel="noreferrer" target="_blank">Pocket Casts · iOS 播放 ↗</a><br><small>看图 · 2026-12-29</small></div><div>官方局部图中，播放键居中，跳转在两侧，定时图标在下方工具栏。说明列出定时预设。</div><div>借鉴 · 熟悉的播放与跳转顺序，降低夜间定位成本。<br>舍弃 · 睡前最常用的时长不藏在图标后面。</div></section><section id="ref-2"><div><em>02</em> <a href="https://support.apple.com/guide/iphone/play-podcasts-on-iphone-iph3a22707a5/ios" rel="noreferrer" target="_blank">Apple 播客 · iPhone ↗</a><br><small>文档 · 2026-12-29</small></div><div>指南说明可从底部迷你播放器展开，支持回退 15 秒和前进 30 秒。</div><div>借鉴 · 回找内容时支持短距离试探。<br>舍弃 · 已知播放对象时，跳过展开播放器这一步。</div></section><section id="ref-3"><div><em>03</em> <a href="https://help.libbyapp.com/en-us/6285.htm" rel="noreferrer" target="_blank">Libby · 位置回看 ↗</a><br><small>看图 · 2026-12-29</small></div><div>官方阅读示意图在时间线下方给出上个位置和历史入口。说明指出关闭书目会清空近期位置。</div><div>借鉴 · 让过去的位置和当前进度同时可见。<br>舍弃 · 不依赖完整的历史列表，单独标出睡前起点。</div></section><section id="ref-4"><div><em>04</em> <a href="https://help.libbyapp.com/en-us/6049.htm" rel="noreferrer" target="_blank">Libby · 有声书定时 ↗</a><br><small>看图 · 2026-12-29</small></div><div>定时面板左列为预设，右侧是垂直微调控件。</div><div>借鉴 · 给出明确的分钟数，减少估算。<br>舍弃 · 以三个常用时长替代需要盯着屏幕的微调。</div></section><section id="ref-5"><div><em>05</em> <a href="https://www.pentagram.com/work/travel-leisure/story" rel="noreferrer" target="_blank">Pentagram · Travel + Leisure ↗</a><br><small>看图 · 2026-12-29</small></div><div>工作室展示的酒店专刊封面在树木之间留出标题位置，取景和文字相互配合。</div><div>借鉴 · 让封面的天空承接刊名，海面由亮到暗过渡到曲目。<br>舍弃 · 杂志封面上的多组导读不适合关灯后的单手操作。</div></section><section id="ref-6"><div><em>06</em> <a href="https://braun-clocks.com/collections/alarm-clocks/products/bc22-braun-classic-analogue-alarm-clock-black-1" rel="noreferrer" target="_blank">Braun · BC22 闹钟 ↗</a><br><small>文档 · 2026-12-29</small></div><div>产品说明提到外形源自 Dieter Rams 设计的 AB 2，强调简洁表盘和指针反差。</div><div>借鉴 · 把时间设定和运行反馈放在同一圆周，数字给出精确值。<br>舍弃 · 不要求用户推算指针时间，也不模拟实体旋钮的复杂操作。</div></section><section id="ref-7"><div><em>07</em> <a href="https://www.pentagram.com/work/data-items-a-fashion-landscape" rel="noreferrer" target="_blank">Giorgia Lupi 团队 · Data Items ↗</a><br><small>看图 · 2026-12-29</small></div><div>展览图中，墙面上的路径、点和分组标注把孤立记录组织在一起。</div><div>借鉴 · 将起点、停止处和当前进度画在同一时间坐标上。<br>舍弃 · 小屏不适合密集图例，只留下两条边界。曲线是海潮图形，并非真实音频波形。</div></section>
+<div class="note"><div><h2>制作工具</h2><p>用 imagegen 生成海岛封面，HTML、CSS 和 SVG 制作交互。用 FontTools 制作离线字体子集，Playwright 驱动 Chromium 检查实图。未连接云端设计画布。</p></div><div><h2>实际验证</h2><p>三个版本均检查 320、375、390、430、768、1440 px 宽度，并检查播放、定时、模拟次日、回退、前进、重置、长标题与实际字体。仅为无声交互演示，进度只在本次打开时有效。未做真机和真人可用性测试。</p></div></div>
 </main>
 <script>
-const compare = document.getElementById('compare');
-compare.onclick = () => {
-  const active = document.body.classList.toggle('mono');
-  compare.setAttribute('aria-pressed', String(active));
-  compare.textContent = active ? '恢复文字和颜色' : '隐藏文字看层级';
-};
+const buttons = document.querySelectorAll('button[data-mode]');
+for (const control of buttons) {
+  control.onclick = () => {
+    document.body.className = control.dataset.mode;
+    for (const button of buttons) button.setAttribute('aria-pressed', String(control === button));
+  };
+}
 </script>
 </html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="player.css">
+<script src="player.js" defer></script>
+<title>夜渡 · 潮汐记录</title>
+<body class="trace">
+<main>
+<header><svg viewBox="0 0 36 26" width="31" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M1 18C6 18 10 7 16 7s7 10 12 10q4 0 7-4M1 23c7 0 11-10 16-10s7 9 12 9q4 0 6-3"/><circle cx="26" cy="5" r="3.7" fill="currentColor" stroke="none"/></svg><strong>夜渡</strong><span>LISTENING LOG</span></header>
+<section class="numberline">
+<div class="cap"><span id="pointA">从这里听</span><span id="pointB">预计停止</span></div>
+<div class="readout"><span id="from">12:08</span><svg width="29" height="24" viewBox="0 0 29 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M1 12h26M17 2l10 10-10 10"/></svg><span id="to">42:08</span></div>
+</section>
+<div class="sea"><svg id="tides" viewBox="0 0 390 218" preserveAspectRatio="none" aria-hidden="true"></svg><div class="track"><div class="rail"><i></i><b id="range" hidden></b></div>
+<input aria-label="播放进度" id="seek" type="range" min="0" max="3276" value="728"></div></div>
+<div class="times"><span id="elapsed">12:08</span><span>54:36</span></div>
+<section class="notes">
+<div class="kicker">024　/　岛屿来信　·　林屿</div>
+<h1>潮水经过的地方</h1>
+<div id="night" class="settings"><span>定时</span><div class="timer" role="group" aria-label="定时停止">
+<button data-time="15">15 分</button><button data-time="30">30 分</button><button data-time="45">45 分</button></div></div>
+<div id="morning" hidden><button id="restore"></button></div>
+<div class="controls"><button id="back" aria-label="后退 15 秒"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M19 8a15 15 0 1 0 8 0M24 3l-6 5 6 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/><text x="22" y="28" text-anchor="middle" font-size="14" fill="currentColor">15</text></svg></button>
+<button id="play" aria-label="播放"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path class="playIcon" d="M7 4Q7 1 10 3L29 15Q31 16 29 18L10 30Q7 31 7 28Z"/><path class="pauseIcon" d="M6 4h7v24H6zm13 0h7v24h-7z"/></svg><span id="verb">开始播放</span></button>
+<button id="forward" aria-label="前进 30 秒"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M25 8a15 15 0 1 1-8 0M20 3l6 5-6 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/><text x="22" y="28" text-anchor="middle" font-size="14" fill="currentColor">30</text></svg></button></div>
+<p id="status" role="status"></p>
+</section>
+<footer><span>无声演示</span><button id="reset">重置</button><button id="tomorrow">模拟次日 <span>↗</span></button></footer>
+</main>
+</body>
+</html>

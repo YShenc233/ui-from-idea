@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="player.css">
+<script src="player.js" defer></script>
+<title>夜渡 · 睡眠定时</title>
+<body class="interval">
+<main>
+<header><span class="audio" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><strong>夜渡</strong><span class="id">NF—024</span></header>
+<div class="cap"><span id="dialLabel">定时停止</span><span>SLEEP TIMER</span></div>
+<div class="dial">
+<svg id="face" viewBox="0 0 320 320" aria-hidden="true"></svg>
+<div><span id="counter">30:00</span><small id="unit">分　/　秒</small></div>
+</div>
+<div id="night" class="settings"><span>定时</span><div class="timer" role="group" aria-label="定时停止">
+<button data-time="15">15 分</button><button data-time="30">30 分</button><button data-time="45">45 分</button></div></div>
+<div id="morning" hidden><button id="restore"></button></div>
+<section>
+<div class="album"><div class="sleeve"></div><div><span>岛屿来信　/　林屿</span><h1>潮水经过的地方</h1></div></div>
+<div class="track"><div class="rail"><i></i><b id="range" hidden></b></div>
+<input aria-label="播放进度" id="seek" type="range" min="0" max="3276" value="728"></div><div class="times"><span id="elapsed">12:08</span><span>54:36</span></div>
+<div class="controls"><button id="back" aria-label="后退 15 秒"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M19 8a15 15 0 1 0 8 0M24 3l-6 5 6 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/><text x="22" y="28" text-anchor="middle" font-size="14" fill="currentColor">15</text></svg></button>
+<button id="play" aria-label="播放"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path class="playIcon" d="M7 4Q7 1 10 3L29 15Q31 16 29 18L10 30Q7 31 7 28Z"/><path class="pauseIcon" d="M6 4h7v24H6zm13 0h7v24h-7z"/></svg><span id="verb">开始播放</span></button>
+<button id="forward" aria-label="前进 30 秒"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M25 8a15 15 0 1 1-8 0M20 3l6 5-6 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/><text x="22" y="28" text-anchor="middle" font-size="14" fill="currentColor">30</text></svg></button></div>
+<p id="status" role="status"></p>
+</section>
+<footer><span>无声演示</span><button id="reset">重置</button><button id="tomorrow">模拟次日 <span>↗</span></button></footer>
+</main>
+</body>
+</html>

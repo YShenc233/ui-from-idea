@@ -6,11 +6,11 @@
 
 ```sh
 python -B <skill>/scripts/studio.py start "我的一句话" --topic "核心动作" --out docs/concept
-python -B <skill>/scripts/studio.py check docs/concept/brief.json
-python -B <skill>/scripts/studio.py build docs/concept/brief.json
+python -B <skill>/scripts/studio.py check docs/concept/brief.json --visual
+python -B <skill>/scripts/studio.py build docs/concept/brief.json --visual
 ```
 
-第一步生成空白记录，按下述方式填充再检查。最后一步在相同目录写入 `board.html`。已有对比板且确认它是本次生成的文件时才加 `--force`。同目录存在 `prototype.html` 时会自动加入原型入口，其他工程另给原型链接。
+第一步生成空白研究记录。助手先完成线框，再给每个 options 项补齐下方 art 字段并渲染实图，最后校验和构建。最后一步在相同目录写入 `board.html`。已有对比板且确认它是本次生成的文件时才加 `--force`。实图模式每案独立指定入口。无 art 且不传 --visual 时保留旧版线框工作流。仅有线框时会检查同目录的 prototype.html。
 
 | brief.json 字段 | 填写要求 |
 | --- | --- |
@@ -26,3 +26,25 @@ python -B <skill>/scripts/studio.py build docs/concept/brief.json
 一个分区写作 `["primary", "确认时间", 20, 570, 350, 64]`。从左上角起按 x、y、宽、高放置，使用整数，每个方案至少两个分区，保留边距和节奏。primary 标主操作，focus 标内容焦点，support 标辅助信息，nav 标导航。层叠按数组顺序绘制。长说明写入 flow。结构检查会拒绝重复分区、无效引用和越界，无法判断设计好坏、资料真伪或操作路径是否有意义。亲自打开对比板，在目标尺寸复核并修正。
 
 对比板默认中文。其他语言项目在项目目录创建本地化副本，保留字段与转义。不要把业务示例内置到脚本或下一个项目。
+
+## 每案的视觉资料
+
+在每个 `options[]` 对象中加入以下 `art` 结构。用本次设计的真实规格替换示例，颜色只展示字段格式。用户无需填写。`sources` 同时引用操作依据与该方向的作品出处。
+
+```json
+{
+  "intent": "这个方向优先解决的问题",
+  "type": "实际加载字体、字号与行高、字重、回退、标题和正文各自的职责",
+  "layout": "关键轴线、间距、位置和窄屏重排规则",
+  "palette": ["#F6F5EF", "#202020", "#2B4970"],
+  "color": "各色的语义、风险和实际核查",
+  "detail": "哪一处细节会随哪个状态变化",
+  "revision": "从初稿观察到什么、调整什么、复看结果",
+  "screen": "direction-a.png",
+  "prototype": "direction-a.html"
+}
+```
+
+- 用浏览器、设计画布或平台模拟器导出真实关键屏 PNG，保留同一设备宽高和像素比。`size` 为逻辑尺寸。不要把宣传拼图、设备壳或线框当作实图。把独立 PNG 和可选 HTML 与 brief.json 放在同一目录，文件名只用英数、下划线和短横线。原生原型可省略 prototype，另给试用方式。发布时保留同目录的字体、图像、脚本等依赖。
+- 先按 [评稿方法](art-direction.md) 检查实图。脚本检查规格是否齐全、PNG 基本标记、尺寸一致性、字节完全重复的截图、同目录入口、声明的正文色对背景色的 4.5∶1 对比。palette 依次填背景、正文、强调和其他颜色。这些检查无法辨认假截图、视觉雷同、渲染字体或叠图上的文字对比。完整性和美感都需要打开结果复核。
+- 每次改版重新渲染、核对交互和规格并更新板。三个模式分别检查成品、去色后的主次关系和结构。点图进入交互，未指定原型时打开原尺寸图片。

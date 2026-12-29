@@ -2,11 +2,13 @@
 
 一个让 Codex 主动做产品调研、探索布局、制作与验证原创 UI 的开源 Skill。适合还说不清具体页面、只有一个使用场景的时候。
 
-**Give it a rough idea.** The agent studies real product flows, compares different interaction paths, and builds a working interface for the chosen direction. The installable skill contains no product themes.
+**Give it a rough idea.** Research real products and credited design work. Compare independent, fully rendered art directions at the same scale, then test the interaction that matters.
+
+**v1.1** 先比较实图。每个方向都要有独立的构图、字体分工、用色理由、控件和修改记录。设计师或工作室作品仅作为学习依据。安装包不带任何行业主题。
 
 [下载安装包](https://github.com/YShenc233/ui-from-idea/releases/latest/download/ui-from-idea.zip) · [下载离线案例](https://github.com/YShenc233/ui-from-idea/releases/latest/download/night-ferry-example.zip) · [查看设计方法](skills/ui-from-idea/SKILL.md) · [MIT](LICENSE)
 
-![从一句播客想法出发，左侧对比三个不同操作起点，右侧是实现后的夜渡播放器](docs/preview.png)
+![从一句播客想法出发，三套可交互的视觉方案](docs/preview.png)
 
 ## 只说这一句就够了
 
@@ -18,9 +20,17 @@ $ui-from-idea 我想做个睡前听播客的小东西，早上常常找不到昨
 
 起点来自三个不同的问题。今晚想听什么？想听多久？上次听到哪？三种回答改变了最大区域给谁、第一步按哪里和第二天如何回来。所有方案使用同一个节目和设备尺寸。
 
-实际查阅了 [Pocket Casts 的定时入口](https://support.pocketcasts.com/knowledge-base/sleep-timer/)、[Apple 播客的操作指南](https://support.apple.com/guide/iphone/play-podcasts-on-iphone-iph3a22707a5/ios)、[Libby 的位置回看](https://help.libbyapp.com/en-us/6285.htm)与[定时设置](https://help.libbyapp.com/en-us/6049.htm)。[研究记录](docs/example/brief.json)区分实际看到的界面和文档描述。三张结构图、海景和交互都在本项目中独立制作。
+实际查阅了 [Pocket Casts 的定时入口](https://support.pocketcasts.com/knowledge-base/sleep-timer/)、[Apple 播客的操作指南](https://support.apple.com/guide/iphone/play-podcasts-on-iphone-iph3a22707a5/ios)、[Libby 的位置回看](https://help.libbyapp.com/en-us/6285.htm)与[定时设置](https://help.libbyapp.com/en-us/6049.htm)。[研究记录](docs/example/brief.json)区分实际看到的界面和文档描述。视觉判断另有出处。设计过程及取舍见 [独立提案方法](skills/ui-from-idea/references/art-direction.md)。
 
-解压离线案例，打开 `board.html`，可隐藏文字比较视觉重心、查看每条依据及其取舍。点「体验原型」，选择 15 分钟，播放后点「模拟次日」，再试「回到睡前」。这是无声、单次会话的交互演示。原型位于 [docs/example](docs/example)，不会随 Skill 安装。
+| 方向 | 作品与判断 | 如何落在本次产品上 |
+| --- | --- | --- |
+| 海岛画刊 | [Pentagram · Travel + Leisure](https://www.pentagram.com/work/travel-leisure/story) 的封面为标题保留负空间 | 保留整张海景，让宋体标题从海面深色处读出 |
+| 床头计时器 | [Braun · BC22](https://braun-clocks.com/collections/alarm-clocks/products/bc22-braun-classic-analogue-alarm-clock-black-1) 的表盘强调读数 | 刻度与精确数字共用同一中心，触控选项退到外侧 |
+| 潮汐回放 | [Giorgia Lupi 团队 · Data Items](https://www.pentagram.com/work/data-items-a-fashion-landscape) 将记录按关系组织 | 起止时刻与进度共享一条时间轴，模拟次日后可回看区间 |
+
+以上是本项目对公开作品的独立解读。三案并非由所提设计师或机构创作。
+
+解压离线案例，打开 `board.html`，可切换实图、灰度盲看和线框，展开每案设计参数。点任意一张图，选择 15 分钟，播放后点「模拟次日」，再试「回到睡前」。这是无声、单次会话的交互演示。原型位于 [docs/example](docs/example)，不会随 Skill 安装。
 
 ## 安装和使用
 
@@ -53,13 +63,13 @@ $ui-from-idea 给独立研究者设计一个阅读工具，有些论文之间的
 
 ## 工具边界
 
-联网调研由使用此 Skill 的智能体执行。每次任务都应核对近期官方资料和可用连接，例如 [Figma MCP](https://developers.figma.com/docs/figma-mcp-server/write-to-canvas/)、[Penpot](https://help.penpot.app/mcp/) 和 [Stitch](https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-updates/)。这些服务无需全部安装。离线或无权限时标记证据缺口，用本地能力继续。示例实际采用 HTML、SVG 和 Playwright，没有调用云端设计服务。
+联网调研由使用此 Skill 的智能体执行。每次任务都应核对近期官方资料和可用连接，例如 [Figma MCP](https://developers.figma.com/docs/figma-mcp-server/write-to-canvas/)、[Penpot](https://help.penpot.app/mcp/) 和 [Stitch](https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-updates/)。这些服务无需全部安装。离线或无权限时标记证据缺口，用本地能力继续。示例用 imagegen 生成海岛图像，HTML、CSS、SVG、FontTools 和 Playwright 完成制作与验证。
 
 [对比板小工具](skills/ui-from-idea/references/board.md)使用 Python 3.9+ 标准库。由智能体填写记录、绘制分区和完成产品设计。脚本只在本地校验并排版，可脱离智能体重建示例。
 
 ```sh
-python -B skills/ui-from-idea/scripts/studio.py check docs/example/brief.json
-python -B skills/ui-from-idea/scripts/studio.py build docs/example/brief.json --force
+python -B skills/ui-from-idea/scripts/studio.py check docs/example/brief.json --visual
+python -B skills/ui-from-idea/scripts/studio.py build docs/example/brief.json --visual --force
 ```
 
-公开案例只含原创内容和外部参考链接。项目代码和原创文档按 [MIT 许可证](LICENSE) 开源。引用的第三方产品及服务各自保留其权利。
+示例的离线字体子集及独立授权见 [字体来源](docs/example/fonts/NOTICE.md)。项目代码和原创文档按 [MIT 许可证](LICENSE) 开源。引用的第三方产品及服务各自保留其权利。
