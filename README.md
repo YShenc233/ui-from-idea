@@ -4,9 +4,11 @@
 
 **Give it a rough idea.** Research real products and credited design work. Compare independent, fully rendered art directions at the same scale, then test the interaction that matters.
 
-**v1.1** 先比较实图。每个方向都要有独立的构图、字体分工、用色理由、控件和修改记录。设计师或工作室作品仅作为学习依据。安装包不带任何行业主题。
+**v1.2 · 先试用，再选定。** 先看成熟产品的真实操作和设计师的作品，再用同一份内容比较三套不同的字体、布局和动效。你可以直接选一套，也可以说「标题用第二套，结构用第一套，保留第三套的过渡」。技能会把选择合成一份可试的样稿，保留你已确定的部分。
 
-[下载安装包](https://github.com/YShenc233/ui-from-idea/releases/latest/download/ui-from-idea.zip) · [下载离线案例](https://github.com/YShenc233/ui-from-idea/releases/latest/download/night-ferry-example.zip) · [查看设计方法](skills/ui-from-idea/SKILL.md) · [MIT](LICENSE)
+只想再看看颜色和标志时，可以在同一画面上分别切换。响应式项目同时交付电脑和手机实图。选定设计后再按授权范围实施，发布和同步另行核对。[了解如何提案、评稿与混搭](skills/ui-from-idea/references/review.md)
+
+[下载安装包](https://github.com/YShenc233/ui-from-idea/releases/latest/download/ui-from-idea.zip) · [下载离线案例](https://github.com/YShenc233/ui-from-idea/releases/download/v1.1.0/night-ferry-example.zip) · [查看设计方法](skills/ui-from-idea/SKILL.md) · [MIT](LICENSE)
 
 ![从一句播客想法出发，三套可交互的视觉方案](docs/preview.png)
 
@@ -58,7 +60,8 @@ $ui-from-idea 给独立研究者设计一个阅读工具，有些论文之间的
 | [调查成熟产品](skills/ui-from-idea/references/research.md) | 同类和相邻行业如何解决同一动作 | 查阅日期、原始出处、亲眼所见、推断和舍弃理由 |
 | [核对设计工具](skills/ui-from-idea/references/tools.md) | 今天有什么能力可用，能否交付可编辑结果 | 官方文档、当前环境、实际调用与替代路径 |
 | [推演布局与视觉](skills/ui-from-idea/references/design.md) | 该把最宝贵的空间和注意力给谁 | 两到三条不同的路径与灰度对比，包含推荐依据 |
-| 制作 | 什么细节能让人少犹豫一次 | 一个按任务专门设计的可操作流程，或用户指定的设计稿 |
+| [试用与选择](skills/ui-from-idea/references/review.md) | 看过真实画面后，哪些部分值得保留 | 可试用的提案、独立评稿或自审、明确的选择与待定项 |
+| 制作 | 怎样保留用户实际选中的效果 | 选定方案的关键流程和各目标尺寸的实现 |
 | [验收](skills/ui-from-idea/references/verification.md) | 长内容、误操作和设备变化时是否仍成立 | 渲染图、操作结果、修正记录和未验证项 |
 
 ## 工具边界
@@ -71,5 +74,7 @@ $ui-from-idea 给独立研究者设计一个阅读工具，有些论文之间的
 python -B skills/ui-from-idea/scripts/studio.py check docs/example/brief.json --visual
 python -B skills/ui-from-idea/scripts/studio.py build docs/example/brief.json --visual --force
 ```
+
+上面的单端示例沿用旧版简报。新提案加 `--visual --review` 检查参考、试排和反馈。制作前再加 `--ready`，未选定且未授权自行决定时会提示先展示样稿。原型无需外部资源时，构建命令可加 `--portable` 输出单个离线文件。详见[参数和示例](skills/ui-from-idea/references/board.md)。
 
 示例的离线字体子集及独立授权见 [字体来源](docs/example/fonts/NOTICE.md)。项目代码和原创文档按 [MIT 许可证](LICENSE) 开源。引用的第三方产品及服务各自保留其权利。
